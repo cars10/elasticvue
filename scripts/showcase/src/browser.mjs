@@ -66,6 +66,7 @@ const CONNECTION = {
 
 const STORES = {
   clusters: { reloadInterval: 5 },
+  resize: { restForm: 700 },
   'shardRecovery-production': { activeOnly: false },
   'indexTemplates-production': { filter: 'logs' },
   ...Object.fromEntries(Object.keys(CLUSTERS).flatMap((id) => [[`home-${id}`, { reloadInterval: 5 }], [`tasks-${id}`, { reloadInterval: 5 }]]))

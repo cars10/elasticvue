@@ -17,6 +17,21 @@ const shards = {
     await user.hover([page.getByTestId('problem-shards').locator('tbody tr').first()], 1500)
     await user.move(page.getByTestId('shards-table'))
     await user.pause(1500)
+
+    const filter = page.locator('input[name="filter"]')
+    await user.type(filter, 'movies')
+    await settle(page, 1200)
+    const row = page.getByTestId('shards-table').locator('tbody tr').first()
+    await user.click(row.locator('.q-chip--clickable').first())
+    await user.pause(1200)
+    const freeNode = row.locator('td').filter({ hasNot: page.locator('.q-chip') })
+    await user.click(freeNode.locator('.q-btn').filter({ hasText: 'check' }).first())
+    await settle(page, 3500)
+    await user.hover([row.locator('.q-chip').first(), row.locator('.q-chip').last()], 1200)
+    await user.click(filter)
+    await page.keyboard.press('Escape')
+    await settle(page, 1500)
+
     await user.click(page.getByTestId('shards-rows'))
     await settle(page, 2500)
     await user.click(page.getByTestId('shards-rows'))
@@ -80,19 +95,27 @@ const indices = {
     await user.pause(1500)
     await user.hover([rows.nth(2), rows.nth(4), rows.nth(6)], 700)
 
-    await user.click(indexRow(page, 'movies').getByTestId('index-row-menu'))
-    await user.pause(800)
-    await user.click(page.locator('.q-menu').getByText(t('indices.index_aliases.text'), { exact: true }))
-
+    await user.click(indexRow(page, 'movies').getByTestId('index-add-document'))
     const dialog = page.getByRole('dialog')
-    await user.pause(800)
-    await user.type(dialog.getByLabel(t('indices.index_aliases.form.new_alias.label')), 'films')
-    await user.click(dialog.getByRole('button', { name: t('indices.index_aliases.form.add_alias') }))
-    await dialog.getByRole('cell', { name: 'films', exact: true }).waitFor()
-    await user.pause(1500)
-    await user.click(dialog.getByRole('button', { name: t('defaults.close'), exact: true }))
-
-    await indexRow(page, 'movies').getByText('films').waitFor()
+    await dialog.getByTestId('index-add-document-fields').waitFor()
+    await user.pause(1200)
+    for (const [field, value] of [
+      ['title', 'Silent Harbor II'],
+      ['year', '2026'],
+      ['genre', 'Sci-Fi'],
+      ['director.name', 'Mira Okafor'],
+      ['rating', '8.4']
+    ]) {
+      await user.type(dialog.getByTestId(`index-add-document-field-${field}`), value)
+      await user.pause(300)
+    }
+    await user.pause(1200)
+    await user.click(dialog.getByTestId('index-add-document-mode').getByText('JSON', { exact: true }))
+    await dialog.getByTestId('index-add-document-json').locator('.cm-content').waitFor()
+    await user.pause(2500)
+    await user.click(dialog.getByTestId('index-add-document-submit'))
+    await dialog.waitFor({ state: 'detached' })
+    await settle(page, 1000)
     await user.move(indexRow(page, 'movies'))
     await user.pause(3000)
   }
@@ -252,7 +275,7 @@ const rest = {
     }
     await user.pause(1200)
 
-    await searchHistory(['_cat'], '_cat/indices')
+    await searchHistory(['orders', ' total'], 'gte')
     await searchHistory(['movies', ' harbor'], 'silent harbor')
     await searchHistory(['logs', ' error'], 'filter_path=aggregations')
 
