@@ -72,6 +72,9 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.0.0" date="2026-11-29">
+      <url type="details">https://github.com/cars10/elasticvue/releases/tag/v2.0.0</url>
+    </release>
     <release version="1.17.0" date="2026-10-28">
       <url type="details">https://github.com/cars10/elasticvue/releases/tag/v1.17.0</url>
     </release>
