@@ -122,6 +122,19 @@ const website = (theme) => ({
 
 export const SCREENSHOTS = {
   website: [website('light'), website('dark')],
+  blog: [
+    {
+      dir: 'blog',
+      viewport: { width: 1600, height: 900 },
+      scale: 2,
+      shots: [
+        ['home', 'dark'],
+        ['indices-plain', 'light'],
+        ['indices-plain', 'dark'],
+        ['clusters', 'dark']
+      ].map(([name, theme]) => ({ name, theme, file: `${name}_${theme}.png` }))
+    }
+  ],
   extension: [
     {
       dir: 'extension',
@@ -137,9 +150,9 @@ export const SCREENSHOTS = {
   ]
 }
 
-const takeSet = async (browser, { dir, viewport, shots }) => {
+const takeSet = async (browser, { dir, viewport, scale = 1, shots }) => {
   mkdirSync(`${OUTPUT}/${dir}`, { recursive: true })
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1 })
+  const context = await browser.newContext({ viewport, deviceScaleFactor: scale })
   await setupContext(context)
   const page = await context.newPage()
   for (const { name, theme, file } of shots) {

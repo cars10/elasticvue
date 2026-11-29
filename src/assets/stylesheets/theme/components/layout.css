@@ -82,6 +82,12 @@
   border-color: color-mix(in srgb, var(--theme-negative) 40%, transparent);
 }
 
+.tool-banner--info {
+  color: var(--theme-color);
+  background: color-mix(in srgb, var(--theme-primary) 10%, transparent);
+  border-color: color-mix(in srgb, var(--theme-primary) 35%, transparent);
+}
+
 .tool-banner--success {
   color: var(--theme-color);
   background: color-mix(in srgb, var(--theme-positive) 10%, transparent);

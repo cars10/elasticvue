@@ -135,6 +135,6 @@ test.describe('Indices', () => {
     const table = page.getByTestId('indices-table')
     await expect(table).toContainText('movies')
     await expect(table).toContainText('omdb')
-    await expect(page.locator('.q-banner')).not.toBeVisible()
+    await expect(page.locator('.q-banner:not([data-testid="release-notice"])')).not.toBeVisible()
   })
 })

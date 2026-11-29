@@ -55,10 +55,10 @@
     "theme_switcher": {
       "title": "Cambia tema"
     },
-    "beta_banner": {
-      "text": "Questa è una versione beta di elasticvue 2. Le cose cambiano spesso e potrebbero non funzionare.",
-      "blog": "Leggi l'articolo del blog",
-      "discussion": "Discuti su GitHub"
+    "release_notice": {
+      "text": "Elasticvue 2.0 è disponibile, con un'interfaccia ridisegnata, una nuova dashboard, strumenti e una ricerca completamente nuova.",
+      "blog": "Scopri le novità",
+      "dismiss": "Chiudi"
     }
   },
   "defaults": {

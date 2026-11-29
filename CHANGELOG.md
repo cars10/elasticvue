@@ -50,6 +50,7 @@ Elasticvue `2.0` is a complete redesign of the interface. It adds a new dashboar
 * Shards: show shards that need attention, with a link to explain them in tools
 * Shards: can rotate the table to show nodes as rows
 * Index templates: show composable, legacy and component templates and where component templates are used
+* Indices: can add documents with a form based on the mapped fields of the index, or as JSON
 * Users & roles: show a message when security is disabled or the user has no permissions
 * Settings: restructure settings, adds option to wrap long lines in the editor, adds per cluster settings
 * table filters match multiple terms in any order, e.g. `my 2` matches `my-cluster-2`

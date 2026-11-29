@@ -1,4 +1,4 @@
-export const VERSION_NAME = 'beta'
+export const VERSION_NAME = 'stable'
 export const SUPPORTED_MAJOR_VERSIONS = ['7', '8', '9']
 export const SUPPORTED_OPENSEARCH_MAJOR_VERSIONS = ['1', '2', '3']
 export const LATEST_ELASTICSEARCH_VERSION = '9.0.0'

@@ -55,10 +55,10 @@
     "theme_switcher": {
       "title": "テーマを変更"
     },
-    "beta_banner": {
-      "text": "これは elasticvue 2 のベータ版です。頻繁に変更され、動作しない場合があります。",
-      "blog": "ブログ記事を読む",
-      "discussion": "GitHub で議論する"
+    "release_notice": {
+      "text": "Elasticvue 2.0 がリリースされました。新しいデザインのインターフェース、新しいダッシュボード、ツール、そして完全に新しい検索を搭載しています。",
+      "blog": "新機能を見る",
+      "dismiss": "閉じる"
     }
   },
   "defaults": {

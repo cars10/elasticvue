@@ -1,10 +1,10 @@
 <template>
   <q-layout view="hHh Lpr lff" style="outline: none !important">
-    <beta-banner />
     <app-sidebar v-if="connectionStore.activeCluster" :key="connectionStore.activeClusterId ?? ''" />
 
     <q-page-container>
       <div class="app-content">
+        <release-notice />
         <router-view v-if="showClusterView" />
         <cluster-credentials v-else-if="session.connectState === 'credentials'" :key="session.clusterId ?? ''" />
         <div v-else-if="session.connectState === 'connecting'" class="flex flex-center q-pa-xl">
@@ -27,7 +27,7 @@ import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import AppSidebar from './components/base/AppSidebar.vue'
 import AppFooter from './components/base/AppFooter.vue'
-import BetaBanner from './components/base/BetaBanner.vue'
+import ReleaseNotice from './components/base/ReleaseNotice.vue'
 import ModalLoader from './components/shared/ModalLoader.vue'
 import AlertSnackbar from './components/shared/AlertSnackbar.vue'
 import ClusterUnreachable from './components/shared/ClusterUnreachable.vue'

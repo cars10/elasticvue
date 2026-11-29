@@ -55,10 +55,10 @@
     "theme_switcher": {
       "title": "切換主題"
     },
-    "beta_banner": {
-      "text": "這是 elasticvue 2 的測試版。功能經常變動，可能會出現問題。",
-      "blog": "閱讀部落格文章",
-      "discussion": "在 GitHub 上討論"
+    "release_notice": {
+      "text": "Elasticvue 2.0 已發布，帶來全新設計的介面、新的儀表板、工具和全新的搜尋。",
+      "blog": "查看新功能",
+      "dismiss": "關閉"
     }
   },
   "defaults": {
