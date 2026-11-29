@@ -34,16 +34,6 @@ export const waitWithProgress = async (page, seconds, label) => {
   }
 }
 
-const hideBetaBanner = () => {
-  const add = () => {
-    const style = document.createElement('style')
-    style.textContent = '.q-header:has([data-testid="beta-banner"]) { display: none !important }'
-    document.head.appendChild(style)
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add)
-  else add()
-}
-
 const ES_VERSION = process.env.ES_VERSION || '9.5.3'
 
 const CONNECTION = {
@@ -66,6 +56,7 @@ const CONNECTION = {
 
 const STORES = {
   clusters: { reloadInterval: 5 },
+  releaseNotice: { dismissed: true },
   resize: { restForm: 700 },
   'shardRecovery-production': { activeOnly: false },
   'indexTemplates-production': { filter: 'logs' },
@@ -79,7 +70,6 @@ const presetStorage = ({ connection, stores }) => {
 }
 
 export const setupContext = async (context) => {
-  await context.addInitScript(hideBetaBanner)
   await context.addInitScript(presetStorage, { connection: CONNECTION, stores: STORES })
 }
 

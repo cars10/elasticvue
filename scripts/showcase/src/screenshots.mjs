@@ -117,6 +117,7 @@ const WEBSITE_PAGES = [
 const website = (theme) => ({
   dir: 'website',
   viewport: { width: 1920, height: 1080 },
+  scale: 2,
   shots: WEBSITE_PAGES.map((name, i) => ({ name, theme, file: `website_${i + 1}_${name}_${theme}.png` }))
 })
 
