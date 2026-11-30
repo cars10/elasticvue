@@ -80,6 +80,9 @@ const catNode = (values: Partial<EsNode>): EsNode => ({
   'heap.percent': '40',
   'heap.current': '400',
   'heap.max': '1000',
+  'ram.percent': '75',
+  'ram.current': '6000',
+  'ram.max': '8000',
   'disk.used_percent': '50',
   'disk.used': '50',
   'disk.total': '100',
@@ -110,16 +113,7 @@ describe('buildNodeRows', () => {
   it('parses cat values and merges stats enrichment by node id', () => {
     const [row] = buildNodeRows(
       [catNode({ master: '*', shards: '7' })],
-      {
-        'id-1': {
-          uptimeMs: 1000,
-          docs: 5,
-          storeBytes: 10,
-          ramPercent: 75,
-          ramUsedBytes: 6000,
-          ramTotalBytes: 8000
-        }
-      },
+      { 'id-1': { uptimeMs: 1000, docs: 5, storeBytes: 10 } },
       { 'id-1': { zone: 'a' } }
     )
 
@@ -140,7 +134,12 @@ describe('buildNodeRows', () => {
 
   it('leaves stats fields empty without enrichment', () => {
     const [row] = rowsOf({})
-    expect(row).toMatchObject({ shards: null, uptimeMs: null, docs: null, ramPercent: null, attributes: {} })
+    expect(row).toMatchObject({ shards: null, uptimeMs: null, docs: null, attributes: {} })
+  })
+
+  it('leaves ram empty when the cluster does not report it', () => {
+    const [row] = rowsOf({ 'ram.percent': '-', 'ram.current': undefined, 'ram.max': undefined })
+    expect(row).toMatchObject({ ramPercent: null, ramUsedBytes: null, ramTotalBytes: null })
   })
 })
 

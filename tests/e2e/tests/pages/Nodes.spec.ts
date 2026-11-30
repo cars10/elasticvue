@@ -14,6 +14,7 @@ test.describe('Nodes', () => {
 
       const table = page.getByTestId('nodes-table')
       await expect(table).toContainText(elastic.node)
+      await expect(table).toContainText('system ram')
       await expect(table).toContainText('datacenter')
       await expect(table).not.toContainText('xpack.')
     })

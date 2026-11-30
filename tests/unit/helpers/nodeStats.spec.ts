@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { parseDiskWatermarks, parseNodeStatsDetails, peakMetric, toNumber } from '../../../src/helpers/nodeStats'
+import {
+  parseDiskWatermarks,
+  parseNodeStatsDetails,
+  peakMetric,
+  ramPercentFromOs,
+  toNumber
+} from '../../../src/helpers/nodeStats'
 import { parseJson } from '../../../src/helpers/json/parse'
 import type { OverviewNode } from '../../../src/types/homeDashboard'
 
@@ -50,28 +56,25 @@ describe('parseNodeStatsDetails', () => {
       }
     }
     expect(parseNodeStatsDetails(body)).toEqual({
-      a: { uptimeMs: 5000, docs: 12, storeBytes: 2048, ramPercent: null, ramUsedBytes: null, ramTotalBytes: null },
-      b: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: null, ramUsedBytes: null, ramTotalBytes: null }
-    })
-  })
-
-  it('reads system ram usage per node id', () => {
-    const body = {
-      nodes: {
-        a: { os: { mem: { total_in_bytes: 8000, used_in_bytes: 6000 } } },
-        b: { os: { mem: { total_in_bytes: 0, used_in_bytes: 0 } } },
-        c: {}
-      }
-    }
-    expect(parseNodeStatsDetails(body)).toEqual({
-      a: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: 75, ramUsedBytes: 6000, ramTotalBytes: 8000 },
-      b: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: null, ramUsedBytes: 0, ramTotalBytes: 0 },
-      c: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: null, ramUsedBytes: null, ramTotalBytes: null }
+      a: { uptimeMs: 5000, docs: 12, storeBytes: 2048 },
+      b: { uptimeMs: null, docs: null, storeBytes: null }
     })
   })
 
   it('returns an empty map without a body', () => {
     expect(parseNodeStatsDetails(null)).toEqual({})
+  })
+})
+
+describe('ramPercentFromOs', () => {
+  it('computes the used percent from used and total bytes', () => {
+    expect(ramPercentFromOs({ total_in_bytes: 8000, used_in_bytes: 6000 })).toBe(75)
+  })
+
+  it('returns null for missing or empty memory stats', () => {
+    expect(ramPercentFromOs(undefined)).toBeNull()
+    expect(ramPercentFromOs({ total_in_bytes: 0, used_in_bytes: 0 })).toBeNull()
+    expect(ramPercentFromOs({ used_in_bytes: 10 })).toBeNull()
   })
 })
 

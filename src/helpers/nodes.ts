@@ -33,6 +33,9 @@ export const CAT_NODES_PARAMS = {
     'heap.percent',
     'heap.current',
     'heap.max',
+    'ram.percent',
+    'ram.current',
+    'ram.max',
     'node.role',
     'master',
     'cpu',
@@ -46,10 +49,9 @@ export const CAT_NODES_PARAMS = {
 }
 
 export const NODE_DETAILS_STATS = {
-  metrics: 'jvm,os,indices/docs,store',
+  metrics: 'jvm,indices/docs,store',
   params: {
-    filter_path:
-      'nodes.*.jvm.uptime_in_millis,nodes.*.indices.docs.count,nodes.*.indices.store.size_in_bytes,nodes.*.os.mem.total_in_bytes,nodes.*.os.mem.used_in_bytes'
+    filter_path: 'nodes.*.jvm.uptime_in_millis,nodes.*.indices.docs.count,nodes.*.indices.store.size_in_bytes'
   }
 }
 
@@ -132,9 +134,9 @@ export const buildNodeRows = (
     heapPercent: toNumber(node['heap.percent']),
     heapUsedBytes: toNumber(node['heap.current']),
     heapMaxBytes: toNumber(node['heap.max']),
-    ramPercent: details[node.id]?.ramPercent ?? null,
-    ramUsedBytes: details[node.id]?.ramUsedBytes ?? null,
-    ramTotalBytes: details[node.id]?.ramTotalBytes ?? null,
+    ramPercent: toNumber(node['ram.percent']),
+    ramUsedBytes: toNumber(node['ram.current']),
+    ramTotalBytes: toNumber(node['ram.max']),
     diskPercent: toNumber(node['disk.used_percent']),
     diskUsedBytes: toNumber(node['disk.used']),
     diskTotalBytes: toNumber(node['disk.total']),

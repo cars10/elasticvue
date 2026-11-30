@@ -5,9 +5,6 @@ export type NodeStatsDetails = {
   uptimeMs: number | null
   docs: number | null
   storeBytes: number | null
-  ramPercent: number | null
-  ramUsedBytes: number | null
-  ramTotalBytes: number | null
 }
 
 export type NodeRow = {

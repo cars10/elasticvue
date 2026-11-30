@@ -166,10 +166,7 @@ export const parseNodeStatsDetails = (body: NodesStatsBody | null): Record<strin
       {
         uptimeMs: positiveOrNull(node.jvm?.uptime_in_millis),
         docs: positiveOrNull(node.indices?.docs?.count),
-        storeBytes: positiveOrNull(node.indices?.store?.size_in_bytes),
-        ramPercent: ramPercentFromOs(node.os?.mem),
-        ramUsedBytes: positiveOrNull(node.os?.mem?.used_in_bytes),
-        ramTotalBytes: positiveOrNull(node.os?.mem?.total_in_bytes)
+        storeBytes: positiveOrNull(node.indices?.store?.size_in_bytes)
       }
     ])
   )
