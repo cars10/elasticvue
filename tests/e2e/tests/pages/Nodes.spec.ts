@@ -20,6 +20,15 @@ test.describe('Nodes', () => {
     })
   })
 
+  test('explains in a tooltip that system ram includes the page cache', async ({ page }) => {
+    await mockElastic8(page)
+    await setupClusterConnection(page)
+    await page.locator('#nodes').click()
+
+    await page.getByTestId('nodes-table').getByRole('columnheader', { name: 'system ram' }).hover()
+    await expect(page.getByRole('tooltip')).toContainText('page cache')
+  })
+
   test('shows the error when nodes cannot be loaded', async ({ page }) => {
     await mockElastic8(page)
     await page.route('**/_cat/nodes**', (route) =>

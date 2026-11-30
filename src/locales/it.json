@@ -595,6 +595,7 @@
         "title": "Nodo warm"
       }
     },
+    "ram_hint": "Include la page cache del sistema operativo, quindi un utilizzo vicino al 100% è normale su Linux",
     "node_properties": {
       "node_role": "ruolo.nodo",
       "shards": "frammenti",

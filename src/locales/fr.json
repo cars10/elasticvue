@@ -595,6 +595,7 @@
         "title": "Nœud tiède"
       }
     },
+    "ram_hint": "Inclut le cache de pages du système, une utilisation proche de 100 % est donc normale sous Linux",
     "node_properties": {
       "node_role": "node.role",
       "shards": "Fragments",

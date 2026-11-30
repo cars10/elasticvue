@@ -32,6 +32,13 @@
       :rows-per-page-options="DEFAULT_ROWS_PER_PAGE"
       v-model:pagination="nodesStore.pagination"
     >
+      <template #header-cell-ramPercent="props">
+        <q-th :props="props">
+          {{ props.col.label }}
+          <q-tooltip>{{ t('cluster_nodes.ram_hint') }}</q-tooltip>
+        </q-th>
+      </template>
+
       <template #body="{ row }: { row: NodeRow }">
         <tr :key="row.id">
           <td>

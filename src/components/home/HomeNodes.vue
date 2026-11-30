@@ -16,7 +16,10 @@
         <tr>
           <th class="text-left">{{ t('home.nodes.name') }}</th>
           <th class="text-left">{{ t('home.metrics.cpu') }}</th>
-          <th class="text-left">{{ t('home.metrics.ram') }}</th>
+          <th class="text-left">
+            {{ t('home.metrics.ram') }}
+            <q-tooltip>{{ t('cluster_nodes.ram_hint') }}</q-tooltip>
+          </th>
           <th class="text-left">{{ t('home.nodes.heap') }}</th>
           <th class="text-left">{{ t('home.metrics.disk') }}</th>
         </tr>

@@ -595,6 +595,7 @@
         "title": "Warm node"
       }
     },
+    "ram_hint": "Includes the OS page cache, so usage close to 100% is normal on Linux",
     "node_properties": {
       "node_role": "node.role",
       "shards": "shards",
