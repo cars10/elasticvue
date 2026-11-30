@@ -337,7 +337,6 @@
     },
     "metrics": {
       "cpu": "CPU",
-      "ram": "RAM di sistema",
       "disk": "Disco",
       "heap": "Heap JVM",
       "shards": "Shard",

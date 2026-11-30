@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  parseDiskWatermarks,
-  parseNodeStatsDetails,
-  peakMetric,
-  ramPercentFromOs,
-  toNumber
-} from '../../../src/helpers/nodeStats'
+import { parseDiskWatermarks, parseNodeStatsDetails, peakMetric, toNumber } from '../../../src/helpers/nodeStats'
 import { parseJson } from '../../../src/helpers/json/parse'
 import type { OverviewNode } from '../../../src/types/homeDashboard'
 
@@ -63,18 +57,6 @@ describe('parseNodeStatsDetails', () => {
 
   it('returns an empty map without a body', () => {
     expect(parseNodeStatsDetails(null)).toEqual({})
-  })
-})
-
-describe('ramPercentFromOs', () => {
-  it('computes the used percent from used and total bytes', () => {
-    expect(ramPercentFromOs({ total_in_bytes: 8000, used_in_bytes: 6000 })).toBe(75)
-  })
-
-  it('returns null for missing or empty memory stats', () => {
-    expect(ramPercentFromOs(undefined)).toBeNull()
-    expect(ramPercentFromOs({ total_in_bytes: 0, used_in_bytes: 0 })).toBeNull()
-    expect(ramPercentFromOs({ used_in_bytes: 10 })).toBeNull()
   })
 })
 

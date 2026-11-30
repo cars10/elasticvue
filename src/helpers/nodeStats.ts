@@ -4,7 +4,6 @@ import type { NodeStatsDetails } from '../types/nodes.ts'
 import type { NodeSpread } from '../types/shards.ts'
 
 type JvmMem = NonNullable<NonNullable<NodeStatsEntry['jvm']>['mem']>
-type OsMem = NonNullable<NonNullable<NodeStatsEntry['os']>['mem']>
 
 export const CLUSTER_SETTINGS_PARAMS = {
   include_defaults: true,
@@ -64,12 +63,6 @@ export const heapPercentFromMem = (mem?: JvmMem): number | null => {
   if (mem.heap_used_percent != null && mem.heap_used_percent >= 0) return mem.heap_used_percent
   if (mem.heap_used_in_bytes == null || mem.heap_max_in_bytes == null || mem.heap_max_in_bytes <= 0) return null
   return Math.round((mem.heap_used_in_bytes / mem.heap_max_in_bytes) * 1000) / 10
-}
-
-export const ramPercentFromOs = (mem?: OsMem): number | null => {
-  if (!mem) return null
-  if (mem.used_in_bytes == null || mem.total_in_bytes == null || mem.total_in_bytes <= 0) return null
-  return Math.round((mem.used_in_bytes / mem.total_in_bytes) * 1000) / 10
 }
 
 export const parseWatermarkPercent = (value?: string | number | null): number | null => {

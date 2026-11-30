@@ -84,7 +84,6 @@ export type OverviewNode = {
   heapMax?: string | null
   diskPercent: number | null
   cpuPercent: number | null
-  ramPercent?: number | null
   fileDescriptorPercent: number | null
   fileDescriptorsOpen?: number | null
   fileDescriptorsMax?: number | null
@@ -152,10 +151,6 @@ export type NodeStatsEntry = {
   fs?: { total?: { total_in_bytes?: number; available_in_bytes?: number; free_in_bytes?: number } }
   os?: {
     cpu?: { percent?: number }
-    mem?: {
-      total_in_bytes?: number
-      used_in_bytes?: number
-    }
   }
   process?: {
     cpu?: { percent?: number }

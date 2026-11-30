@@ -337,7 +337,6 @@
     },
     "metrics": {
       "cpu": "CPU",
-      "ram": "시스템 RAM",
       "disk": "디스크",
       "heap": "JVM 힙",
       "shards": "샤드",

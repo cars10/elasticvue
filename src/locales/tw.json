@@ -337,7 +337,6 @@
     },
     "metrics": {
       "cpu": "CPU",
-      "ram": "系統記憶體",
       "disk": "磁碟",
       "heap": "JVM 堆積",
       "shards": "分片",

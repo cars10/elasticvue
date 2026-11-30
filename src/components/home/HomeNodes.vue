@@ -16,10 +16,6 @@
         <tr>
           <th class="text-left">{{ t('home.nodes.name') }}</th>
           <th class="text-left">{{ t('home.metrics.cpu') }}</th>
-          <th class="text-left">
-            {{ t('home.metrics.ram') }}
-            <q-tooltip>{{ t('cluster_nodes.ram_hint') }}</q-tooltip>
-          </th>
           <th class="text-left">{{ t('home.nodes.heap') }}</th>
           <th class="text-left">{{ t('home.metrics.disk') }}</th>
         </tr>
@@ -49,7 +45,7 @@ import { useConnectionStore } from '../../store/connection.ts'
 import type { OverviewNode } from '../../types/homeDashboard.ts'
 import MetricBar from '../shared/MetricBar.vue'
 import { useTranslation } from '../../composables/i18n.ts'
-import { CPU_THRESHOLDS, DISK_THRESHOLDS, HEAP_THRESHOLDS, RAM_THRESHOLDS } from '../../helpers/pressure.ts'
+import { CPU_THRESHOLDS, DISK_THRESHOLDS, HEAP_THRESHOLDS } from '../../helpers/pressure.ts'
 
 const props = defineProps<{
   nodes: OverviewNode[]
@@ -70,7 +66,6 @@ const tableHint = computed(() => {
 
 const nodeMetrics = (node: OverviewNode) => [
   { key: 'cpu', value: node.cpuPercent, thresholds: CPU_THRESHOLDS },
-  { key: 'ram', value: node.ramPercent ?? null, thresholds: RAM_THRESHOLDS },
   { key: 'heap', value: node.heapPercent, thresholds: HEAP_THRESHOLDS },
   { key: 'disk', value: node.diskPercent, thresholds: DISK_THRESHOLDS }
 ]

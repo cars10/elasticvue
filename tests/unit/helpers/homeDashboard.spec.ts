@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HOME_INDEX_PARAMS, HOME_TABLE_LIMIT, parseCatIndices, parseNodesFromStats } from '../../../src/helpers/homeDashboard'
+import { HOME_INDEX_PARAMS, HOME_TABLE_LIMIT, parseCatIndices } from '../../../src/helpers/homeDashboard'
 
 const row = (index: string, size: number, health = 'green') => ({
   index,
@@ -11,20 +11,6 @@ const row = (index: string, size: number, health = 'green') => ({
 })
 
 describe('helpers/homeDashboard.ts', () => {
-  describe('parseNodesFromStats', () => {
-    it('reads system ram percent from os mem', () => {
-      const body = {
-        nodes: {
-          a: { name: 'a', os: { mem: { total_in_bytes: 8000, used_in_bytes: 6000 } } },
-          b: { name: 'b' }
-        }
-      }
-      const [a, b] = parseNodesFromStats(body)
-      expect(a.ramPercent).toBe(75)
-      expect(b.ramPercent).toBeNull()
-    })
-  })
-
   describe('parseCatIndices', () => {
     it('does not rely on server side sorting', () => {
       expect('s' in HOME_INDEX_PARAMS).toBe(false)
