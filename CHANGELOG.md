@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+* fix elasticvue not working on older safari (and therefore intel mac), fixes [#359](https://github.com/cars10/elasticvue/issues/369)
+
 ## 2.0.0
 
 Elasticvue `2.0` is a complete redesign of the interface. It adds a new dashboard, a tools page for cluster maintenance and a reworked search and REST page.
