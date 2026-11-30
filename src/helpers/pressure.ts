@@ -6,7 +6,6 @@ export type PressureLevel = 'warn' | 'danger' | null
 
 export const CPU_THRESHOLDS: Thresholds = { warn: 80, danger: 90 }
 export const HEAP_THRESHOLDS: Thresholds = { warn: 75, danger: 85 }
-export const RAM_THRESHOLDS: Thresholds = { warn: 90, danger: 95 }
 export const DISK_THRESHOLDS: Thresholds = { warn: 85, danger: 90 }
 
 export const diskThresholds = (watermarks?: DiskWatermarks | null): Thresholds => ({
