@@ -600,6 +600,7 @@
       "attr": "attributes",
       "cpu": "cpu usage",
       "heap": "jvm heap",
+      "ram": "system ram",
       "disk": "disk",
       "name": "name",
       "version": "version",

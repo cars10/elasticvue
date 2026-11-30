@@ -600,6 +600,7 @@
       "attr": "Attributs",
       "cpu": "Utilisation CPU",
       "heap": "JVM Heap",
+      "ram": "RAM système",
       "disk": "Disque",
       "name": "Nom",
       "version": "Version",

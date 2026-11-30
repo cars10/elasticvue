@@ -600,6 +600,7 @@
       "attr": "属性",
       "cpu": "CPU使用率",
       "heap": "JVMヒープ",
+      "ram": "システムRAM",
       "disk": "ディスク",
       "name": "名前",
       "version": "バージョン",

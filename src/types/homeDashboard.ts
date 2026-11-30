@@ -151,6 +151,10 @@ export type NodeStatsEntry = {
   fs?: { total?: { total_in_bytes?: number; available_in_bytes?: number; free_in_bytes?: number } }
   os?: {
     cpu?: { percent?: number }
+    mem?: {
+      total_in_bytes?: number
+      used_in_bytes?: number
+    }
   }
   process?: {
     cpu?: { percent?: number }

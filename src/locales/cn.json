@@ -600,6 +600,7 @@
       "attr": "属性",
       "cpu": "CPU使用率",
       "heap": "JVM堆",
+      "ram": "系统内存",
       "disk": "磁盘",
       "name": "名称",
       "version": "版本",

@@ -38,6 +38,7 @@ export const useNodesTable = (props: NodesTableProps) => {
     { label: t('cluster_nodes.node_properties.uptime'), field: 'uptimeMs', align: 'right' },
     { label: t('cluster_nodes.node_properties.cpu'), field: 'cpuPercent', align: 'left' },
     { label: t('cluster_nodes.node_properties.heap'), field: 'heapPercent', align: 'left' },
+    { label: t('cluster_nodes.node_properties.ram'), field: 'ramPercent', align: 'left' },
     { label: t('cluster_nodes.node_properties.disk'), field: 'diskPercent', align: 'left' }
   ])
 

@@ -600,6 +600,7 @@
       "attr": "속성",
       "cpu": "CPU 사용률",
       "heap": "JVM 힙",
+      "ram": "시스템 RAM",
       "disk": "디스크",
       "name": "이름",
       "version": "버전",

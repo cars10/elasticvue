@@ -50,8 +50,23 @@ describe('parseNodeStatsDetails', () => {
       }
     }
     expect(parseNodeStatsDetails(body)).toEqual({
-      a: { uptimeMs: 5000, docs: 12, storeBytes: 2048 },
-      b: { uptimeMs: null, docs: null, storeBytes: null }
+      a: { uptimeMs: 5000, docs: 12, storeBytes: 2048, ramPercent: null, ramUsedBytes: null, ramTotalBytes: null },
+      b: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: null, ramUsedBytes: null, ramTotalBytes: null }
+    })
+  })
+
+  it('reads system ram usage per node id', () => {
+    const body = {
+      nodes: {
+        a: { os: { mem: { total_in_bytes: 8000, used_in_bytes: 6000 } } },
+        b: { os: { mem: { total_in_bytes: 0, used_in_bytes: 0 } } },
+        c: {}
+      }
+    }
+    expect(parseNodeStatsDetails(body)).toEqual({
+      a: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: 75, ramUsedBytes: 6000, ramTotalBytes: 8000 },
+      b: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: null, ramUsedBytes: 0, ramTotalBytes: 0 },
+      c: { uptimeMs: null, docs: null, storeBytes: null, ramPercent: null, ramUsedBytes: null, ramTotalBytes: null }
     })
   })
 

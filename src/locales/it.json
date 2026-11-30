@@ -600,6 +600,7 @@
       "attr": "attributi",
       "cpu": "cpu",
       "heap": "heap",
+      "ram": "RAM di sistema",
       "disk": "disco",
       "name": "nome",
       "version": "versione",

@@ -110,7 +110,16 @@ describe('buildNodeRows', () => {
   it('parses cat values and merges stats enrichment by node id', () => {
     const [row] = buildNodeRows(
       [catNode({ master: '*', shards: '7' })],
-      { 'id-1': { uptimeMs: 1000, docs: 5, storeBytes: 10 } },
+      {
+        'id-1': {
+          uptimeMs: 1000,
+          docs: 5,
+          storeBytes: 10,
+          ramPercent: 75,
+          ramUsedBytes: 6000,
+          ramTotalBytes: 8000
+        }
+      },
       { 'id-1': { zone: 'a' } }
     )
 
@@ -119,6 +128,9 @@ describe('buildNodeRows', () => {
       heapPercent: 40,
       heapUsedBytes: 400,
       diskTotalBytes: 100,
+      ramPercent: 75,
+      ramUsedBytes: 6000,
+      ramTotalBytes: 8000,
       shards: 7,
       uptimeMs: 1000,
       docs: 5,
@@ -128,7 +140,7 @@ describe('buildNodeRows', () => {
 
   it('leaves stats fields empty without enrichment', () => {
     const [row] = rowsOf({})
-    expect(row).toMatchObject({ shards: null, uptimeMs: null, docs: null, attributes: {} })
+    expect(row).toMatchObject({ shards: null, uptimeMs: null, docs: null, ramPercent: null, attributes: {} })
   })
 })
 
@@ -223,7 +235,12 @@ describe('legacy roles (ES < 5)', () => {
   it('labels opensearch search and warm roles', () => {
     expect(nodeRoleLabels('s', '3.9.0', 'opensearch').map((r) => r.label)).toEqual(['search'])
     const summary = summarizeNodes(
-      buildNodeRows([catNode({ version: '3.9.0', 'node.role': 's' }), catNode({ version: '3.9.0', 'node.role': 'w' })], {}, {}, 'opensearch'),
+      buildNodeRows(
+        [catNode({ version: '3.9.0', 'node.role': 's' }), catNode({ version: '3.9.0', 'node.role': 'w' })],
+        {},
+        {},
+        'opensearch'
+      ),
       DEFAULT_DISK_WATERMARKS,
       'opensearch'
     )

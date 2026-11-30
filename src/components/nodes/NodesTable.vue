@@ -62,6 +62,13 @@
           </td>
           <td class="metric-cell">
             <metric-bar
+              :value="row.ramPercent"
+              :thresholds="RAM_THRESHOLDS"
+              :detail="bytesDetail(row.ramUsedBytes, row.ramTotalBytes)"
+            />
+          </td>
+          <td class="metric-cell">
+            <metric-bar
               :value="row.diskPercent"
               :thresholds="diskThresholds(diskWatermarks)"
               :detail="bytesDetail(row.diskUsedBytes, row.diskTotalBytes)"
@@ -77,7 +84,7 @@
 import { DEFAULT_ROWS_PER_PAGE } from '../../consts'
 import { formatCount, formatUptime, RECENT_RESTART_MS } from '../../helpers/nodes'
 import { prettyPrintByteString } from '../../helpers/bytes.ts'
-import { CPU_THRESHOLDS, diskThresholds, HEAP_THRESHOLDS } from '../../helpers/pressure.ts'
+import { CPU_THRESHOLDS, diskThresholds, HEAP_THRESHOLDS, RAM_THRESHOLDS } from '../../helpers/pressure.ts'
 import { useTranslation } from '../../composables/i18n'
 import FilterInput from '../shared/FilterInput.vue'
 import FilterState from '../shared/FilterState.vue'
