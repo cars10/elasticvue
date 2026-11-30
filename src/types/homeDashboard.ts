@@ -84,6 +84,7 @@ export type OverviewNode = {
   heapMax?: string | null
   diskPercent: number | null
   cpuPercent: number | null
+  ramPercent?: number | null
   fileDescriptorPercent: number | null
   fileDescriptorsOpen?: number | null
   fileDescriptorsMax?: number | null

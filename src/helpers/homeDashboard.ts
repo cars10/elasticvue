@@ -4,6 +4,7 @@ import {
   fileDescriptorPercent,
   heapPercentFromMem,
   positiveOrNull,
+  ramPercentFromOs,
   sumBreakerTrips,
   sumThreadPoolRejected,
   toNumber
@@ -44,6 +45,8 @@ export const HOME_NODES_STATS = {
       'jvm.mem.heap_max_in_bytes',
       'fs.total',
       'os.cpu.percent',
+      'os.mem.total_in_bytes',
+      'os.mem.used_in_bytes',
       'process.cpu.percent',
       'process.open_file_descriptors',
       'process.max_file_descriptors',
@@ -100,6 +103,7 @@ export const parseNodesFromStats = (body: NodesStatsBody | null, masterNodeId?: 
       heapMax: heapMax != null ? prettyPrintByteString(heapMax) : null,
       diskPercent: diskPercentFromFs(total, available),
       cpuPercent: cpu,
+      ramPercent: ramPercentFromOs(node.os?.mem),
       fileDescriptorPercent: fileDescriptorPercent(open, max),
       fileDescriptorsOpen: open,
       fileDescriptorsMax: max

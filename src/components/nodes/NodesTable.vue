@@ -55,16 +55,16 @@
           </td>
           <td class="metric-cell">
             <metric-bar
-              :value="row.heapPercent"
-              :thresholds="HEAP_THRESHOLDS"
-              :detail="bytesDetail(row.heapUsedBytes, row.heapMaxBytes)"
+              :value="row.ramPercent"
+              :thresholds="RAM_THRESHOLDS"
+              :detail="bytesDetail(row.ramUsedBytes, row.ramTotalBytes)"
             />
           </td>
           <td class="metric-cell">
             <metric-bar
-              :value="row.ramPercent"
-              :thresholds="RAM_THRESHOLDS"
-              :detail="bytesDetail(row.ramUsedBytes, row.ramTotalBytes)"
+              :value="row.heapPercent"
+              :thresholds="HEAP_THRESHOLDS"
+              :detail="bytesDetail(row.heapUsedBytes, row.heapMaxBytes)"
             />
           </td>
           <td class="metric-cell">
