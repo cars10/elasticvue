@@ -11,6 +11,10 @@ describe('parseJson', () => {
     expect(parsed).toEqual({ a: 74897271582524117n, b: -9007199254740993n, c: 18446744073709551615n })
   })
 
+  it('keeps a top level unsafe integer as bigint', () => {
+    expect(parseJson('74897271582524117')).toEqual(74897271582524117n)
+  })
+
   it('keeps safe integers and floats as numbers', () => {
     const parsed = parseJson(
       '{"max":9007199254740991,"neg":-123456789012345,"pct":83.33333333333334,"long":0.1234567890123456,"exp":1e21,"big":1}'

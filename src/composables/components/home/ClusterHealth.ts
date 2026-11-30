@@ -5,6 +5,7 @@ import { sessionSecrets } from '../../../helpers/auth.ts'
 import { needsCredentials, useSessionCredentials, withSessionCredentials } from '../../../store/sessionCredentials.ts'
 import { ClusterInfo, isSupportedDistribution, parseClusterInfo } from '../../../helpers/clusterInfo.ts'
 import { ClusterFailure, describeFailure } from '../../../helpers/clusterFailure.ts'
+import { timeoutSignal } from '../../../helpers/timeoutSignal.ts'
 
 const HEALTH_TIMEOUT_MS = 30_000
 
@@ -29,7 +30,7 @@ export const checkHealth = async (
 
   cluster.loading = true
   const adapter = sharedAdapter ?? new ElasticsearchAdapter(withSessionCredentials(cluster))
-  const options = { signal: AbortSignal.timeout(timeoutMs) }
+  const options = { signal: timeoutSignal(timeoutMs) }
   let health: any = null
   let error: ClusterFailure | null = null
   let authenticated = false

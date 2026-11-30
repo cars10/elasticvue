@@ -1,5 +1,6 @@
 import { EsApiError, EsNetworkError } from '../services/errors.ts'
 import { buildConfig } from '../buildConfig.ts'
+import { timeoutSignal } from './timeoutSignal.ts'
 
 export type ClusterFailure = { status: number; message: string; cors?: boolean }
 
@@ -7,7 +8,7 @@ const PROBE_TIMEOUT = 5000
 
 const reachableWithoutCors = async (uri: string) => {
   try {
-    await fetch(uri, { mode: 'no-cors', credentials: 'omit', signal: AbortSignal.timeout(PROBE_TIMEOUT) })
+    await fetch(uri, { mode: 'no-cors', credentials: 'omit', signal: timeoutSignal(PROBE_TIMEOUT) })
     return true
   } catch (_e) {
     return false

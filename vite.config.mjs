@@ -31,6 +31,7 @@ export default defineConfig({
     })
   ],
   build: {
+    target: ['chrome111', 'edge111', 'firefox115', 'safari15.4', 'ios15.4'],
     sourcemap: true
   },
   define: {

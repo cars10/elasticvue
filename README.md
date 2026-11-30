@@ -236,8 +236,17 @@ Cluster names are matched case-insensitive. Fallback is the first cluster.
 
 ## Browser Support
 
-Any current version of Chrome, Firefox and Edge should work without issues. Safari is mostly untested so your
-mileage may vary.
+Elasticvue supports the following minimum browser versions:
+
+| Browser | Minimum version |
+|---------|-----------------|
+| Chrome  | 111             |
+| Edge    | 111             |
+| Firefox | 115             |
+| Safari  | 15.4            |
+
+The desktop app requires macOS 10.15 (Catalina) or newer and uses the system webview, so keep Safari updated to at
+least 15.4. On Windows it uses WebView2, on Linux WebKitGTK.
 
 ## Troubleshooting
 

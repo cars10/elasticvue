@@ -1,7 +1,7 @@
 import stripJsonComments from 'strip-json-comments'
 import { isInteger, isSafeNumber, parse } from 'lossless-json'
 
-const MAYBE_UNSAFE_INTEGER = /(?<![\d.])\d{16,}(?![\d.eE])/
+const MAYBE_UNSAFE_INTEGER = /(?:^|[^\d.])\d{16,}(?![\d.eE])/
 const MAYBE_COMMENT = /\/[/*]/
 
 const parseNumber = (value: string) => (isInteger(value) && !isSafeNumber(value) ? BigInt(value) : parseFloat(value))

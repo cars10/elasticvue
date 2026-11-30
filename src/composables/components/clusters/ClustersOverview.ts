@@ -2,6 +2,7 @@ import { onMounted, ref } from 'vue'
 import { needsCredentials, withSessionCredentials } from '../../../store/sessionCredentials.ts'
 import ElasticsearchAdapter from '../../../services/ElasticsearchAdapter.ts'
 import { ElasticsearchCluster, useConnectionStore } from '../../../store/connection.ts'
+import { timeoutSignal } from '../../../helpers/timeoutSignal.ts'
 import { checkHealth } from '../home/ClusterHealth.ts'
 import { CLUSTER_STATS_PARAMS, parseNodesFromStats } from '../../../helpers/homeDashboard.ts'
 import { peakMetric } from '../../../helpers/nodeStats.ts'
@@ -53,7 +54,7 @@ export const useClustersOverview = () => {
     if (needsCredentials(cluster)) return
 
     const adapter = new ElasticsearchAdapter(withSessionCredentials(cluster))
-    const options = { signal: AbortSignal.timeout(OVERVIEW_TIMEOUT_MS) }
+    const options = { signal: timeoutSignal(OVERVIEW_TIMEOUT_MS) }
     const [{ health }, stats, nodesBody] = await Promise.all([
       checkHealth(cluster, { adapter, timeoutMs: OVERVIEW_TIMEOUT_MS }),
       orNull(adapter.clusterStats(CLUSTER_STATS_PARAMS, options)),

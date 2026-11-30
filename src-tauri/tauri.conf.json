@@ -25,7 +25,8 @@
       "exceptionDomain": "",
       "signingIdentity": null,
       "providerShortName": null,
-      "entitlements": null
+      "entitlements": null,
+      "minimumSystemVersion": "10.15"
     },
     "linux": {
       "deb": {

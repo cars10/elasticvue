@@ -62,6 +62,7 @@ Every feature we add or change needs to work on all of these platforms. Do not a
 - Never import tauri apis without a `buildConfig.tauri` check and a browser fallback
 - In the web and docker versions requests are subject to CORS. Do not add custom request headers without checking that they work with the documented cors config in `README.md`
 - Do not use absolute paths for assets or links, the app can run on a subdirectory or as a browser extension
+- Minimum browsers are set in `build.target` in `vite.config.mjs` (Chrome/Edge 111, Firefox 115, Safari 15.4) and listed in `README.md`. Only use JS and CSS features available there, vite lowers syntax but not apis or regex features. No regex lookbehind (Safari < 16.4 fails to load the whole app), use `timeoutSignal` instead of `AbortSignal.timeout`
 - Do not add external network calls (cdn, analytics, fonts). Apart from the existing update check elasticvue only talks to the configured cluster
 
 ## Elasticsearch version support
