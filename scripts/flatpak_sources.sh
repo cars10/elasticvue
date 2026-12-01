@@ -25,16 +25,9 @@ python3 -m venv "$TOOLS/venv"
 
 if [ -n "$TAG" ]; then
   COMMIT="${COMMIT:-$(git rev-parse "$TAG^{commit}")}"
-  cat > "$OUT/elasticvue-source.json" <<EOF
-[
-  {
-    "type": "git",
-    "url": "https://github.com/cars10/elasticvue.git",
-    "tag": "$TAG",
-    "commit": "$COMMIT"
-  }
-]
-EOF
+  sed "s|^      - elasticvue-source.json$|      - type: git\n        url: https://github.com/cars10/elasticvue.git\n        tag: $TAG\n        commit: $COMMIT|" \
+    "flatpak/$APP_ID.yml" > "$OUT/$APP_ID.yml"
+  rm -f "$OUT/elasticvue-source.json"
 else
   cat > "$OUT/elasticvue-source.json" <<EOF
 [
@@ -57,6 +50,5 @@ else
   }
 ]
 EOF
+  cp "flatpak/$APP_ID.yml" "$OUT/$APP_ID.yml"
 fi
-
-cp "flatpak/$APP_ID.yml" "$OUT/$APP_ID.yml"
