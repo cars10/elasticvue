@@ -594,12 +594,14 @@
         "title": "ウォームノード"
       }
     },
+    "ram_hint": "OSのページキャッシュを含むため、Linuxでは100%近くでも正常です",
     "node_properties": {
       "node_role": "ノードの役割",
       "shards": "シャード",
       "attr": "属性",
       "cpu": "CPU使用率",
       "heap": "JVMヒープ",
+      "ram": "システムRAM",
       "disk": "ディスク",
       "name": "名前",
       "version": "バージョン",

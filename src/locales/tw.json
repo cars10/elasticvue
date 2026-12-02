@@ -594,12 +594,14 @@
         "title": "溫節點"
       }
     },
+    "ram_hint": "包含作業系統頁面快取，因此在 Linux 上接近 100% 屬於正常現象",
     "node_properties": {
       "node_role": "節點角色",
       "shards": "分片",
       "attr": "屬性",
       "cpu": "CPU 使用率",
       "heap": "JVM 堆積",
+      "ram": "系統記憶體",
       "disk": "磁碟",
       "name": "名稱",
       "version": "版本",

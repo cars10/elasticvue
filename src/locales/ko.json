@@ -594,12 +594,14 @@
         "title": "웜 노드"
       }
     },
+    "ram_hint": "OS 페이지 캐시를 포함하므로 Linux에서는 100%에 가까워도 정상입니다",
     "node_properties": {
       "node_role": "노드 역할",
       "shards": "샤드",
       "attr": "속성",
       "cpu": "CPU 사용률",
       "heap": "JVM 힙",
+      "ram": "시스템 RAM",
       "disk": "디스크",
       "name": "이름",
       "version": "버전",

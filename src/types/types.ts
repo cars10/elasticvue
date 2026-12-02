@@ -6,6 +6,9 @@ export type EsNode = {
   'heap.percent': string
   'heap.current': string
   'heap.max': string
+  'ram.percent'?: string
+  'ram.current'?: string
+  'ram.max'?: string
   'disk.used_percent': string
   'disk.used': string
   'disk.total': string

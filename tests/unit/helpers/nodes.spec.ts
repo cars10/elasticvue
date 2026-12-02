@@ -80,6 +80,9 @@ const catNode = (values: Partial<EsNode>): EsNode => ({
   'heap.percent': '40',
   'heap.current': '400',
   'heap.max': '1000',
+  'ram.percent': '75',
+  'ram.current': '6000',
+  'ram.max': '8000',
   'disk.used_percent': '50',
   'disk.used': '50',
   'disk.total': '100',
@@ -119,6 +122,9 @@ describe('buildNodeRows', () => {
       heapPercent: 40,
       heapUsedBytes: 400,
       diskTotalBytes: 100,
+      ramPercent: 75,
+      ramUsedBytes: 6000,
+      ramTotalBytes: 8000,
       shards: 7,
       uptimeMs: 1000,
       docs: 5,
@@ -129,6 +135,11 @@ describe('buildNodeRows', () => {
   it('leaves stats fields empty without enrichment', () => {
     const [row] = rowsOf({})
     expect(row).toMatchObject({ shards: null, uptimeMs: null, docs: null, attributes: {} })
+  })
+
+  it('leaves ram empty when the cluster does not report it', () => {
+    const [row] = rowsOf({ 'ram.percent': '-', 'ram.current': undefined, 'ram.max': undefined })
+    expect(row).toMatchObject({ ramPercent: null, ramUsedBytes: null, ramTotalBytes: null })
   })
 })
 
@@ -223,7 +234,12 @@ describe('legacy roles (ES < 5)', () => {
   it('labels opensearch search and warm roles', () => {
     expect(nodeRoleLabels('s', '3.9.0', 'opensearch').map((r) => r.label)).toEqual(['search'])
     const summary = summarizeNodes(
-      buildNodeRows([catNode({ version: '3.9.0', 'node.role': 's' }), catNode({ version: '3.9.0', 'node.role': 'w' })], {}, {}, 'opensearch'),
+      buildNodeRows(
+        [catNode({ version: '3.9.0', 'node.role': 's' }), catNode({ version: '3.9.0', 'node.role': 'w' })],
+        {},
+        {},
+        'opensearch'
+      ),
       DEFAULT_DISK_WATERMARKS,
       'opensearch'
     )

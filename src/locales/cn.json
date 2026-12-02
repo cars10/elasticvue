@@ -594,12 +594,14 @@
         "title": "温节点"
       }
     },
+    "ram_hint": "包含操作系统页面缓存，因此在 Linux 上接近 100% 属于正常现象",
     "node_properties": {
       "node_role": "节点角色",
       "shards": "碎片",
       "attr": "属性",
       "cpu": "CPU使用率",
       "heap": "JVM堆",
+      "ram": "系统内存",
       "disk": "磁盘",
       "name": "名称",
       "version": "版本",
