@@ -3,6 +3,7 @@
 ## 2.0.1
 
 * fix elasticvue not working on older safari (and therefore intel mac), fixes [#359](https://github.com/cars10/elasticvue/issues/369)
+* re-introduce node ram on nodes table, fixes [#371](https://github.com/cars10/elasticvue/issues/371)
 
 ## 2.0.0
 
