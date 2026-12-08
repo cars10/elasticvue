@@ -50,7 +50,7 @@ Elasticvue is available through many different distribution channels on multiple
 
 - Hosted web app on app.elasticvue.com
 - Docker image https://hub.docker.com/r/cars10/elasticvue (nginx, can import predefined clusters)
-- Desktop app built with [tauri](https://v2.tauri.app/), distributed as AppImage for linux, dmg and homebrew for mac, msi for windows
+- Desktop app built with [tauri](https://v2.tauri.app/), distributed as flatpak (flathub) and AppImage for linux, dmg and homebrew for mac, msi for windows
 - Browser extension for chrome, firefox, edge (uses hash routing)
 - Custom self hosted setups, also on a subdirectory (`VITE_APP_PUBLIC_PATH`)
 

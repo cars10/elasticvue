@@ -70,7 +70,7 @@ You can use elasticvue in several ways, use whatever works best for you.
 
 * [Windows .msi](https://update.elasticvue.com/download/windows/x86_64)
 * [Homebrew](https://formulae.brew.sh/cask/elasticvue) / [Mac x86 .dmg](https://update.elasticvue.com/download/darwin/x86_64) / [Mac aarch64 .dmg](https://update.elasticvue.com/download/darwin/aarch64)
-* [Linux .AppImage](https://update.elasticvue.com/download/linux/x86_64) / [Arch AUR](https://aur.archlinux.org/packages/elasticvue-bin)
+* [Flathub](https://flathub.org/en/apps/com.elasticvue.Elasticvue) / [Linux .AppImage](https://update.elasticvue.com/download/linux/x86_64) / [Arch AUR](https://aur.archlinux.org/packages/elasticvue-bin)
 
 ### Browser extension
 

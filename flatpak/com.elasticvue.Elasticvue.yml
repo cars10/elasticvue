@@ -8,7 +8,6 @@ sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 
 command: elasticvue
-rename-icon: icon
 finish-args:
   - --socket=wayland
   - --socket=fallback-x11
@@ -35,7 +34,7 @@ modules:
       - install -Dm755 src-tauri/target/release/elasticvue -t /app/bin/
       - install -Dm644 flatpak/${FLATPAK_ID}.desktop -t /app/share/applications/
       - install -Dm644 flatpak/${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo/
-      - install -Dm644 src-tauri/icons/icon.png -t /app/share/icons/hicolor/512x512/apps/
+      - install -Dm644 src-tauri/icons/icon.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
     sources:
       - elasticvue-source.json
       - cargo-sources.json
