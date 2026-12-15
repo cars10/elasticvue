@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 import { save } from '@tauri-apps/plugin-dialog'
 import { invoke } from '@tauri-apps/api/core'
-import prettyBytes from 'pretty-bytes'
+import { prettyPrintByteString } from '../helpers/bytes'
 import { useSnackbar } from './Snackbar'
 import { buildConfig } from '../buildConfig.ts'
 
@@ -15,7 +15,8 @@ export const useDownload = () => {
 
     const data = await generate()
     const result = await invoke('save_file', { path, data })
-    if (typeof result === 'number') showSuccessSnackbar({ title: 'File saved', body: `${path} (${prettyBytes(result)})` })
+    if (typeof result === 'number')
+      showSuccessSnackbar({ title: 'File saved', body: `${path} (${prettyPrintByteString(result)})` })
   }
 
   const download = async (filename: string | undefined, generate: () => string | Promise<string>, type = 'application/json') => {

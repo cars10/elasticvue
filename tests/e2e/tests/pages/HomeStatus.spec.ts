@@ -58,7 +58,7 @@ test.describe('HomeStatus', () => {
       const indices = page.getByTestId('cluster-indices-summary')
       await expect(indices).toContainText('8 indices')
       await expect(indices).toContainText('174 documents')
-      await expect(indices).toContainText('86.1 MB on disk')
+      await expect(indices).toContainText('82.2 MiB on disk')
 
       const tasks = page.getByTestId('cluster-tasks')
       if (elastic.node.startsWith('es-1-')) {
