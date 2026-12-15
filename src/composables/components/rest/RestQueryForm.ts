@@ -9,7 +9,7 @@ import { emptyResponse, hasNoBody, responseStatusColor, restRequestUrl, sameRequ
 import type { RestTab } from '../../../helpers/rest.ts'
 
 export const useRestQueryForm = (tab: RestTab) => {
-  const session = useClusterSession()
+  const { adapter } = useClusterSession()
   const restStore = useRestStore()
   const { showErrorSnackbar } = useSnackbar()
   const loading = ref(false)
@@ -21,7 +21,6 @@ export const useRestQueryForm = (tab: RestTab) => {
   )
 
   const sendRequest = async () => {
-    const adapter = session.adapter
     if (!adapter) return
 
     const request = { ...tab.request }

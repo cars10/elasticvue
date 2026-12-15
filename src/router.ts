@@ -5,7 +5,7 @@ import { useConnectionStore } from './store/connection'
 import { useClusterSession } from './store/clusterSession.ts'
 import WelcomePage from './components/welcome/WelcomePage.vue'
 import { buildConfig } from './buildConfig.ts'
-import { ClusterCapabilities } from './helpers/capabilities.ts'
+import { buildCapabilities, ClusterCapabilities } from './helpers/capabilities.ts'
 
 const ClusterIndices = () => import('./components/indices/ClusterIndices.vue')
 const IndexTemplates = () => import('./components/indextemplates/IndexTemplates.vue')
@@ -125,20 +125,18 @@ const router = createRouter({
   routes
 })
 
+const clusterIdParam = ({ params }: RouteLocation) => (Array.isArray(params.clusterId) ? params.clusterId[0] : params.clusterId)
+
 router.beforeEach((to: RouteLocation) => {
-  const session = useClusterSession()
-  if (typeof to.params.clusterId === 'undefined') {
-    session.disconnect()
-    return
-  }
+  if (typeof to.params.clusterId === 'undefined') return
 
   const connectionStore = useConnectionStore()
   if (connectionStore.clusters.length === 0) return { name: 'welcome' }
 
-  const param = Array.isArray(to.params.clusterId) ? to.params.clusterId[0] : to.params.clusterId
-  if (connectionStore.setActiveCluster(param)) {
-    session.connect(param)
-    if (to.meta.available && !to.meta.available(session.capabilities)) return { name: 'home', params: { clusterId: param } }
+  const param = clusterIdParam(to)
+  const cluster = connectionStore.clusterById(param)
+  if (cluster) {
+    if (to.meta.available && !to.meta.available(buildCapabilities(cluster))) return { name: 'home', params: { clusterId: param } }
     return
   }
 
@@ -156,7 +154,14 @@ router.onError((error, to) => {
   if (CHUNK_LOAD_ERROR.test(String(error?.message))) window.location.assign(router.resolve(to).href)
 })
 
-router.afterEach((to) => {
+router.afterEach((to, _from, failure) => {
+  if (failure) return
+
+  const session = useClusterSession()
+  const clusterId = clusterIdParam(to)
+  if (clusterId && useConnectionStore().setActiveCluster(clusterId)) session.connect(clusterId)
+  else session.disconnect()
+
   document.title = to.name ? `elasticvue | ${String(to.name)}` : 'elasticvue'
 })
 
