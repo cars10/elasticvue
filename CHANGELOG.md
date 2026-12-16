@@ -4,6 +4,7 @@
 
 * show sizes in binary units (KiB, MiB, GiB) to match elasticsearch, fixes [#375](https://github.com/cars10/elasticvue/issues/375)
 * fix search page switching back to the previous cluster after selecting another one, fixes [#376](https://github.com/cars10/elasticvue/issues/376)
+* fix search page freezing when opening large documents, fixes [#377](https://github.com/cars10/elasticvue/issues/377)
 
 ## 2.0.1
 

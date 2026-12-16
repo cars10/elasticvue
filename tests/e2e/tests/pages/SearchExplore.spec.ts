@@ -250,6 +250,31 @@ test.describe('Search document panel', () => {
     await expect(panel(page).getByTestId('search-panel-field')).toHaveCount(0)
   })
 
+  test('opens large documents without rendering every field and value completely', async ({ page }) => {
+    const source = {
+      a_content: 'x'.repeat(100000),
+      fields: Object.fromEntries(Array.from({ length: 5000 }, (_, i) => [`field_${i}`, `value ${i}`]))
+    }
+    await setupSearch(page)
+    await openSearch(page)
+    await page.getByTestId('search-table-settings').click()
+    await page.getByTestId('search-source-only-visible').click()
+    await page.keyboard.press('Escape')
+    await page.route(/localhost:9200\/movies\/_doc\/m1/, (route) =>
+      route.fulfill({ json: { _index: 'movies', _id: 'm1', found: true, _source: source } })
+    )
+
+    await rows(page).filter({ hasText: 'Alien' }).locator('td').nth(3).click()
+    const fields = panel(page).getByTestId('search-panel-field')
+    await expect(fields.first()).toContainText('a_content')
+    expect((await fields.first().textContent())!.length).toBeLessThan(10000)
+    expect(await fields.count()).toBeLessThan(1000)
+
+    await panel(page).getByLabel('Filter').fill('field_4999')
+    await expect(fields).toHaveCount(1)
+    await expect(fields).toContainText('value 4999')
+  })
+
   test('deletes the document and edits documents with slashes and routing', async ({ page }) => {
     const requests = await setupSearch(page)
     await openSearch(page)
