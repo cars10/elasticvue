@@ -1,4 +1,6 @@
 .theme--light {
+  color-scheme: light;
+
   --theme-primary: #1565c0;
   --theme-primary-dark: #1461b8;
   --theme-positive: #2e7d32;
@@ -46,6 +48,8 @@
 }
 
 .theme--dark {
+  color-scheme: dark;
+
   --theme-primary: #2a99f4;
   --theme-primary-dark: #1461b8;
   --theme-positive: #4caf50;

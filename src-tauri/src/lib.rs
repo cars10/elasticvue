@@ -35,8 +35,10 @@ pub fn run() {
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
-            let menu = menu::menu(app)?;
-            app.set_menu(menu)?;
+            if !cfg!(target_os = "linux") {
+                let menu = menu::menu(app)?;
+                app.set_menu(menu)?;
+            }
 
             Ok(())
         })

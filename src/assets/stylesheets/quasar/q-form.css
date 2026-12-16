@@ -54,6 +54,7 @@
 }
 
 .q-field__input {
+  appearance: none;
   color: var(--theme-color);
 }
 
